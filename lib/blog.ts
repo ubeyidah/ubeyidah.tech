@@ -12,6 +12,16 @@ export type BlogPost = {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "ai-changed-what-is-possible",
+    title: "AI Changed More Than How I Code. It Changed What I Think Is Possible.",
+    excerpt:
+      "What running out of AI tokens taught me about expectations, curiosity, becoming a generalist, and what I want to build heading into 2027.",
+    date: "2026-12-06",
+    author: "Ubeyidah",
+    image: "/blog/ai-changed-what-is-possible.jpg",
+    tags: ["AI", "Reflection", "Engineering"],
+  },
+  {
     slug: "learning-by-building",
     title: "The Best Way to Learn Programming Is When You Actually Need It",
     excerpt:
