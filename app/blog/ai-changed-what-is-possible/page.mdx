@@ -1,0 +1,124 @@
+import BlogPostLayout from "@/components/BlogPostLayout";
+import { getBlogPosts } from "@/lib/blog-posts";
+
+export const canonicalUrl =
+	"https://ubeyidah.tech/blog/ai-changed-what-is-possible";
+
+export const metadata = {
+	title: "AI Changed More Than How I Code. It Changed What I Think Is Possible.",
+	description:
+		"What running out of AI tokens taught me about expectations, curiosity, becoming a generalist, and what I want to build heading into 2027.",
+	alternates: {
+		canonical: canonicalUrl,
+	},
+	openGraph: {
+		title:
+			"AI Changed More Than How I Code. It Changed What I Think Is Possible.",
+		description:
+			"What running out of AI tokens taught me about expectations, curiosity, becoming a generalist, and what I want to build heading into 2027.",
+		url: canonicalUrl,
+		type: "article",
+		images: [
+			{
+				url: "https://ubeyidah.tech/blog/ai-changed-what-is-possible.jpg",
+				width: 1200,
+				height: 630,
+				alt: "A small circle pointing across a line to a much larger circle, illustrating expanded possibility",
+			},
+		],
+	},
+	twitter: {
+		card: "summary_large_image",
+		title:
+			"AI Changed More Than How I Code. It Changed What I Think Is Possible.",
+		description:
+			"What running out of AI tokens taught me about expectations, curiosity, becoming a generalist, and what I want to build heading into 2027.",
+		images: ["https://ubeyidah.tech/blog/ai-changed-what-is-possible.jpg"],
+	},
+};
+
+export const post = getBlogPosts().find(
+	(item) => item.slug === "ai-changed-what-is-possible"
+);
+
+<BlogPostLayout
+	title={
+		post?.title ??
+		"AI Changed More Than How I Code. It Changed What I Think Is Possible."
+	}
+	excerpt={post?.excerpt}
+	image={post?.image}
+	date={post?.date}
+	author={post?.author}
+	readTime={post?.readTime}
+	tags={post?.tags ?? []}
+	mediumUrl={post?.mediumUrl}
+	slug={post?.slug}
+	canonicalUrl={canonicalUrl}
+>
+
+For a long time, I did not know how to feel about AI in software development.
+
+Part of me felt like it was taking something away. I genuinely enjoy writing code. I like digging through a codebase, figuring out how the pieces fit together, and building things myself. There were days when I quietly wished these tools did not exist, so programming could stay the way I first fell in love with it.
+
+Lately, though, I have been looking at it differently.
+
+## The day I ran out of tokens
+
+A little while ago, I had a day where I had no AI tokens left. I sat down knowing I would have to open every file myself, trace through the code, and write every change by hand.
+
+What surprised me was not that it was difficult. I had not forgotten how to code. What caught me off guard was how much my expectations around time and effort had shifted without me noticing. Tasks I used to do manually without a second thought suddenly felt heavy and slow.
+
+I had gotten used to a completely different pace of working, and I only saw it clearly the moment it was gone.
+
+That day stuck with me. It made me stop and think about what has actually changed.
+
+## Trading one thing for something bigger
+
+When I stepped back, I realized what excites me most about AI is how many more things I can realistically attempt.
+
+Every developer has a drawer full of ideas they never started. Maybe an idea sounded interesting for a week, then you dropped it because it meant learning a whole new ecosystem, fighting unfamiliar tooling, or spending months just getting a rough prototype to run.
+
+A lot of those ideas feel approachable now.
+
+Recently, I started exploring areas I had never seriously considered before, including native apps and deeper system-level integrations. A couple of years ago, I would have written those off as long detours I did not have time for. Now I can learn the basics, work alongside AI to get past the early friction, and build a working first version in a fraction of the time.
+
+That does not make the work effortless, and AI does not hand you real expertise. You still have to understand the problem, make decisions, debug when things break, and learn as you go. The difference is that the barrier at the starting line is much lower than it used to be.
+
+## Step outside your usual stack
+
+If there is one thing I wish more developers would try, it is exploring a domain outside their comfort zone.
+
+It is easy to keep building another app with the same familiar stack, only faster. That feels productive, but it is a narrow way to use tools that open so many doors.
+
+Try something you previously wrote off as requiring too much time or background knowledge. Look into native development, hardware, embedded systems, operating systems, networking, or whatever sits on the edge of your curiosity. You might find that your abilities reach further than the lane you have been working in.
+
+For me, that is the best part of all this. Ideas that used to stay in my head can finally turn into real working experiments.
+
+## Why being a generalist matters more now
+
+This also got me thinking about the value of knowing enough across several domains.
+
+In the past, taking an idea from your head into reality usually required deep domain expertise before you could even begin. Deep knowledge is still valuable, and I do not see that changing.
+
+At the same time, there is growing value in becoming a generalist. Someone who understands enough across different fields to spot real problems, connect ideas, see how systems behave, and steer the implementation in the right direction.
+
+You do not need to be a hardware engineer to build something that touches hardware. If you have a basic grasp of hardware, programming, communication protocols, and embedded systems, you already have enough footing to start combining them. AI can help you navigate the unfamiliar parts, while your own understanding lets you ask better questions and catch bad decisions early.
+
+Nobody can become an expert in everything, and trying to do that would be unrealistic. What makes more sense to me is building deep expertise in a few areas while staying curious and knowledgeable across others.
+
+Being a generalist should not mean being shallow. It should mean widening the set of problems you can understand and explore.
+
+## Heading into 2027
+
+As 2027 gets closer, I want to approach technology with a different mindset.
+
+I do not want to limit myself to the tools, frameworks, and domains I already feel comfortable with. I want to explore lower-level systems, native platforms, hardware, and areas I used to assume were out of my reach.
+
+I still want to study computer science, understand the fundamentals, write code, and become a better engineer. I do not want AI to replace learning. I want it to expand what I can build with what I learn.
+
+The biggest mistake right now would be spending all our time using AI to do the exact same things we have always done, just a little faster. There is a much larger world to explore.
+
+Going into 2027, I want to keep learning, experiment outside my comfort zone, and turn more of the ideas sitting in my head into real things.
+
+</BlogPostLayout>
