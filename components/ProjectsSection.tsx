@@ -48,7 +48,7 @@ const projects = [
     ],
     github: "https://github.com/ubeyidah/waitkit",
     githubPrivate: true,
-    live: "https://beta.waitkit.dev",
+    live: "https://waitkit.dev",
     livePrivate: false,
   },
   {
