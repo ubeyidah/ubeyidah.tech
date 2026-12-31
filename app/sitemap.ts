@@ -1,3 +1,4 @@
+import { projects } from "@/lib/projects";
 import { MetadataRoute } from "next";
 import { blogPosts } from "@/lib/blog";
 
@@ -29,6 +30,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.8,
     },
+    ...projects.map(({ slug }) => ({
+      url: `https://ubeyidah.tech/projects/${slug}`,
+      lastModified,
+      priority: 0.7,
+    })),
     ...blogEntries,
   ];
 }

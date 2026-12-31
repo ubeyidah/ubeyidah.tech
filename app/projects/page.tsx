@@ -23,25 +23,15 @@ export const metadata: Metadata = {
   },
 };
 
-export default function ProjectsPage() {
+export default async function ProjectsPage({ searchParams }: PageProps<"/projects">) {
+  const { q, category } = await searchParams;
   return (
-    <div>
-      <section>
-        <div className="mx-auto max-w-5xl border-x">
-          <div className="px-4 py-14 bg-linear-to-br from-muted/40 via-background to-muted/20">
-            <p className="text-xs uppercase tracking-[0.4em] text-muted-foreground">Projects</p>
-            <h1 className="mt-2 text-3xl md:text-4xl font-bold tracking-tight">
-              What I’m Building
-            </h1>
-            <p className="mt-3 text-muted-foreground text-base">
-              Real-world projects, experiments, and systems I’m actively working on.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <ProjectsSection showHeader={false} showAllLink={false} sectionClassName="pt-0" />
-      <div className="section-connector" />
-    </div>
+    <main id="main" className="gutter min-h-[70vh] py-10 sm:py-14">
+      <h1 className="mb-8 text-4xl font-semibold tracking-tighter">Projects</h1>
+      <ProjectsSection
+        initialQuery={typeof q === "string" ? q : ""}
+        initialCategory={typeof category === "string" ? category : undefined}
+      />
+    </main>
   );
 }
