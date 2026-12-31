@@ -13,9 +13,9 @@ export type BlogPost = {
 export const blogPosts: BlogPost[] = [
   {
     slug: "learning-by-building",
-    title: "The Best Way to Learn Programming Is When You Actually Need It",
+    title: "Learning to Code by Building Things I Needed",
     excerpt:
-      "Why building real projects creates the fastest feedback loop and the most durable skills.",
+      "How a project gives me a reason to learn the next programming concept.",
     date: "2025-11-22",
     author: "Ubeyidah",
     image: "https://miro.medium.com/v2/resize:fit:640/format:webp/0*1ZDU7eEksPkMvjmp",
@@ -25,9 +25,9 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "sss-project-structure",
-    title: "How SSS (Single Source Structure) Ended My Project Organization Nightmare",
+    title: "How I Organize My Projects",
     excerpt:
-      "A simple file structure change that reduced friction and sped up my workflow.",
+      "How I keep personal projects, client work, and experiments in one workspace.",
     date: "2026-01-03",
     author: "Ubeyidah",
     image: "https://miro.medium.com/v2/resize:fit:640/format:webp/1*FcysIa0YKrjadv2ID3K2hg.png",

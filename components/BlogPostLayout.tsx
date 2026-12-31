@@ -3,6 +3,7 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowLeft01Icon } from "@hugeicons/core-free-icons";
+import ReadingProgress from "./ReadingProgress";
 
 type BlogPostLayoutProps = {
   title: string;
@@ -67,13 +68,13 @@ export default function BlogPostLayout({
   };
 
   return (
-    <main>
+    <main id="main" className="gutter py-10">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
-      <div className="mx-auto h-full max-w-5xl border-x">
-        <div className="flex items-center gap-3 border-b px-4 py-3">
+      <div className="mx-auto max-w-2xl">
+        <div className="flex items-center gap-3 py-3">
           <Link
             href="/blog"
             className="group inline-flex items-center gap-2 text-sm text-foreground/80 hover:text-primary transition-colors"
@@ -85,15 +86,11 @@ export default function BlogPostLayout({
             />
             Back to all posts
           </Link>
-          <div className="h-3 flex-1 border-y border-border/60 stripe-bg-12" />
-          <span className="text-xs font-semibold uppercase tracking-[0.45em] text-muted-foreground">
-            Blog
-          </span>
         </div>
 
-        <div className="border-b bg-secondary/50 px-4 py-6 dark:bg-secondary/20">
+        <div className="py-8">
           <div className="space-y-3">
-            <h1 className="text-3xl font-bold tracking-tight md:text-4xl">
+            <h1 className="text-3xl font-semibold tracking-tighter md:text-5xl">
               {title}
             </h1>
             {excerpt && (
@@ -105,22 +102,21 @@ export default function BlogPostLayout({
         </div>
 
         {image && (
-          <div className="border-b">
+          <div>
             <Image
               src={image}
               alt={title}
               width={1200}
               height={630}
-              className="h-72 w-full object-cover md:h-[28rem]"
+              className="h-auto w-full rounded-xl"
               priority
             />
           </div>
         )}
 
-        <div className="h-10 border-b border-border/60 stripe-bg-12" />
 
-        <div className="border-b">
-          <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-sm text-muted-foreground">
+        <div>
+          <div className="flex flex-wrap items-center justify-between gap-3 py-3 text-sm text-muted-foreground">
             <div className="flex flex-wrap items-center gap-2">
               <a
                 href="https://github.com/ubeyidah"
@@ -156,13 +152,13 @@ export default function BlogPostLayout({
         </div>
 
         <div className="px-4 py-10">
-          <article className="space-y-6 blog-content">
+          <article className="space-y-6 blog-content text-lg leading-8">
             {children}
           </article>
         </div>
 
-        <div className="border-t">
-          <div className="flex flex-col gap-4 px-4 py-6 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <div className="flex flex-col gap-4 py-6 sm:flex-row sm:items-center sm:justify-between">
             <div className="space-y-1">
               <p className="text-sm font-medium text-foreground">Enjoyed this read?</p>
               <p className="text-sm text-muted-foreground">
@@ -170,7 +166,7 @@ export default function BlogPostLayout({
               </p>
             </div>
 
-            {mediumUrl ? (
+            {mediumUrl && (
               <div className="flex flex-wrap items-center gap-3">
                 <a
                   href={mediumUrl}
@@ -189,14 +185,12 @@ export default function BlogPostLayout({
                   Write a response
                 </a>
               </div>
-            ) : (
-              <div className="h-2 w-full max-w-xs border-y border-border/60 stripe-bg-10" />
             )}
           </div>
         </div>
 
-        <div className="h-8 border-t border-border/60 stripe-bg-12" />
       </div>
+      <ReadingProgress />
     </main>
   );
 }
