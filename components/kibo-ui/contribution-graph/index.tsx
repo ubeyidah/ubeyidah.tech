@@ -332,7 +332,7 @@ export const ContributionGraphBlock = ({
 
   return (
     <g transform={`translate(${x} ${y})`} className="group/day">
-      <title>{activity.date} · {activity.count} {activity.count === 1 ? "contribution" : "contributions"}</title>
+      <title>{`${activity.date} · ${activity.count} ${activity.count === 1 ? "contribution" : "contributions"}`}</title>
       <rect width={blockSize} height={blockSize} rx={blockRadius}
         fill={`color-mix(in srgb, ${levelColor} 68%, black)`} />
       <g transform={`translate(0 ${-depth})`}>
