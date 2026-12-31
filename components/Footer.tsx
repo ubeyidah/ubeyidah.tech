@@ -1,29 +1,28 @@
+"use client";
+
+import { usePathname } from "next/navigation";
+import Link from "next/link";
+import { siteLinks } from "@/lib/navigation";
+import ContactSection from "./ContactSection";
+import { ThemeToggle } from "./theme-toggle";
+
 export default function Footer() {
+  const path = usePathname();
+
   return (
-    <footer className="mt-24">
-      <div className="mx-auto h-full max-w-5xl border-x">
-        <div className="border-t" />
-        <div className="flex flex-col gap-6 px-4 py-6">
-          <div className="flex items-center justify-center">
-            <span className="text-base text-muted-foreground">
-              © {new Date().getFullYear()} Ubeyidah. All rights reserved.
-            </span>
-          </div>
-
-          <div className="h-10 border-y border-border/60 stripe-bg-12" />
-        </div>
-
-        <div className="relative flex h-full items-center justify-center py-10">
-          <div className="group relative w-full max-w-4xl overflow-hidden px-6 py-10">
-            <div className="flex items-center gap-6">
-              <div className="h-12 flex-1 stripe-bg-12" />
-              <h3 aria-hidden="true" className="font-serif text-center text-5xl font-black tracking-tight text-foreground/10 transition-all duration-300 group-hover:text-foreground dark:group-hover:text-white group-hover:drop-shadow-[0_0_18px_rgba(0,0,0,0.12)] dark:group-hover:drop-shadow-[0_0_18px_rgba(255,255,255,0.35)] md:text-6xl">
-                I USE ARCH BTW
-              </h3>
-              <div className="h-12 flex-1 stripe-bg-12" />
-            </div>
-          </div>
-        </div>
+    <footer className="gutter pb-[var(--dock-clearance)]">
+      {path === "/" && <ContactSection />}
+      <div className="grid items-center justify-items-center gap-y-3 pt-6 text-muted-foreground sm:grid-cols-[1fr_auto_1fr]">
+        <small className="text-xs sm:justify-self-start">© {new Date().getFullYear()} Ubeyidah</small>
+        <nav aria-label="Footer" className="flex items-center gap-5 text-sm">
+          {siteLinks.map(([href, label]) => (
+            <Link key={href} href={href} aria-current={path === href ? "page" : undefined}
+              className="py-2 transition-colors hover:text-foreground aria-current:text-foreground">
+              {label}
+            </Link>
+          ))}
+        </nav>
+        <div className="sm:justify-self-end"><ThemeToggle /></div>
       </div>
     </footer>
   );
