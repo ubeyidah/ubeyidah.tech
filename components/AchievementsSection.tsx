@@ -1,97 +1,47 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
+import { Award02Icon, ZoomInAreaIcon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { ExternalLink } from "@hugeicons/core-free-icons";
-import { Badge } from "./ui/badge";
-import { Button } from "./ui/button";
 import CertificateLightbox from "./CertificateLightbox";
+import { Button } from "./ui/button";
 
 export default function AchievementsSection() {
-  const [lightboxOpen, setLightboxOpen] = useState(false);
-
+  const [open, setOpen] = useState(false);
   return (
-    <>
-      <section id="achievements">
-        <div className="mx-auto h-full max-w-5xl border-x">
-          <div className="flex grow flex-col justify-center border-b bg-linear-to-br from-muted/40 via-background to-muted/20 px-4 py-16 md:items-center">
-            <h2 className="text-3xl font-bold md:text-4xl">Achievements</h2>
-            <p className="mb-5 text-base text-muted-foreground">
-              Recognition that keeps me going
-            </p>
+    <section id="achievements">
+      <div className="section-heading"><h2>Recognition</h2></div>
+      <article className="flex items-start gap-4 sm:gap-5">
+        <span className="grid size-11 shrink-0 place-items-center rounded-full bg-amber-50 text-amber-800 dark:bg-amber-200/10 dark:text-amber-200">
+          <HugeiconsIcon icon={Award02Icon} size={24} aria-hidden="true" />
+        </span>
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <h3 className="text-lg font-semibold tracking-tight">First place · THRIVE Hackathon</h3>
+            <span className="text-xs tabular-nums text-muted-foreground">May 14–15, 2026</span>
           </div>
-
-          <div className="border-b" />
-
-          <div className="flex flex-col border-b md:flex-row md:items-stretch">
-            <div
-              className="relative overflow-hidden md:w-96 md:shrink-0 border-b md:border-b-0 md:border-r border-border/60 cursor-pointer group"
-              onClick={() => setLightboxOpen(true)}
-            >
-              <Image
-                src="/certificate/certificate.png"
-                alt="THRIVE 2018 Hackathon Certificate"
-                width={520}
-                height={320}
-                className="h-64 w-full object-cover md:h-full transition-transform duration-300 group-hover:scale-105"
-                sizes="(min-width: 768px) 384px, 100vw"
-              />
-              <div className="absolute inset-0 flex items-center justify-center bg-black/0 transition-colors duration-300 group-hover:bg-black/40">
-                <span className="flex items-center gap-2 rounded-full bg-background/90 px-4 py-2 text-sm font-medium opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                  <HugeiconsIcon icon={ExternalLink} size={16} />
-                  View Certificate
-                </span>
-              </div>
-            </div>
-
-            <div className="flex flex-col justify-between gap-4">
-              <div className="flex flex-col gap-3 p-4">
-                <div className="flex items-center gap-3">
-                  <h3 className="font-heading text-lg font-medium tracking-wider">
-                    THRIVE 2018 Hackathon
-                  </h3>
-                  <Badge
-                    variant="outline"
-                    className="rounded-full border-amber-500/30 bg-amber-500/10 text-amber-600 dark:text-amber-400"
-                  >
-                    1st Place
-                  </Badge>
-                </div>
-                <p className="text-base leading-relaxed text-muted-foreground">
-                  My teammate{" "}
-                  <a
-                    href="https://muradbzuneh.tech"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-muted-foreground no-underline transition-colors hover:text-foreground"
-                  >
-                    Murad Bzuneh
-                  </a>{" "}
-                  and I secured 1st place in the THRIVE 2018 Hackathon
-                  Challenges, organized by Qelem Meda Technologies in
-                  collaboration with Wollo University on May 14–15, 2026.
-                </p>
-              </div>
-              <div className="border-t">
-                <Button
-                  variant="ghost"
-                  onClick={() => setLightboxOpen(true)}
-                  className="flex w-full items-center gap-2 rounded-none py-2"
-                >
-                  <HugeiconsIcon icon={ExternalLink} size={16} />
-                  View Certificate
-                </Button>
-              </div>
-            </div>
-          </div>
+          <p className="mt-1.5 max-w-lg text-sm leading-relaxed text-muted-foreground">
+            As a developer on <strong className="font-medium text-foreground">TwoStack</strong>, I helped build
+            the winning sales management system. We focused on writing maintainable code and designing
+            the system to handle a growing volume of sales.
+          </p>
+          <p className="mt-2 text-xs leading-5 text-muted-foreground">
+            Organized by Qelem Meda Technologies and Wollo University.
+          </p>
+          <Button
+            type="button"
+            variant="plain"
+            size="sm"
+            aria-haspopup="dialog"
+            onClick={() => setOpen(true)}
+            className="mt-2 px-0 text-foreground shadow-none underline-offset-4 hover:underline"
+          >
+            <HugeiconsIcon icon={ZoomInAreaIcon} size={16} aria-hidden="true" />
+            View certificate
+          </Button>
         </div>
-      </section>
-
-      <CertificateLightbox
-        open={lightboxOpen}
-        onClose={() => setLightboxOpen(false)}
-      />
-    </>
+      </article>
+      <CertificateLightbox open={open} onClose={() => setOpen(false)} />
+    </section>
   );
 }

@@ -1,5 +1,6 @@
-import { HugeiconsIcon } from "@hugeicons/react";
-import { ExternalLink } from "@hugeicons/core-free-icons";
+import ChessIllustration from "./ChessIllustration";
+import Arrow from "./Arrow";
+import { Button } from "./ui/button";
 import { getLichessProfile } from "@/lib/lichess";
 
 const formats = [
@@ -10,87 +11,50 @@ const formats = [
 
 export default async function HobbySection() {
   const profile = await getLichessProfile();
+  const ratings = formats.flatMap(({ key, label }) => {
+    const perf = profile?.perfs?.[key];
+    return perf && perf.games > 0 ? [{ label, rating: perf.rating }] : [];
+  });
 
   return (
     <section id="hobbies">
-      <div className="mx-auto h-full max-w-5xl border-x">
-        <div className="flex grow flex-col justify-center border-b bg-linear-to-br from-muted/40 via-background to-muted/20 px-4 py-16 md:items-center">
-          <h2 className="text-3xl font-bold md:text-4xl">Hobby</h2>
-          <p className="mb-5 text-base text-muted-foreground">
-            Beyond the Code
-          </p>
+      <div className="section-heading"><h2>Beyond coding</h2></div>
+      <div className="grid items-center gap-5 sm:grid-cols-[2fr_3fr] sm:gap-9">
+        <div className="mx-auto w-full max-w-60 sm:max-w-xs">
+          <ChessIllustration />
         </div>
-
-        <div className="flex flex-col md:flex-row">
-          <div className="flex flex-1 flex-col justify-between border-b md:border-r md:border-b-0">
-            <div className="border-b bg-secondary/50 p-4 dark:bg-secondary/20">
-              <p className="font-heading text-lg font-medium tracking-wider">
-                Chess is my reset button
-              </p>
-            </div>
-            <div className="space-y-4 p-4 py-8">
-              <p className="max-w-2xl text-base leading-relaxed text-muted-foreground">
-                When I&apos;m away from the editor, you&apos;ll usually find me
-                playing chess on Lichess. I enjoy the mix of patience,
-                creativity, and problem-solving that every game brings.
-              </p>
-              <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-                <span className="rounded-full border bg-background px-3 py-1 font-mono">
-                  @ubeyidah
-                </span>
-                <span>Open to a game?</span>
-              </div>
-            </div>
-            <div className="h-12 border-t">
-              <a
-                href="https://lichess.org/@/ubeyidah"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex h-full items-center justify-between gap-2 px-4 text-sm font-medium transition-colors hover:bg-accent"
-              >
-                <span>Challenge me on Lichess</span>
-                <HugeiconsIcon icon={ExternalLink} size={16} />
-              </a>
-            </div>
-          </div>
-
-          <div className="flex flex-1 flex-col">
-            <div className="border-b bg-secondary/50 p-4 dark:bg-secondary/20">
-              <p className="font-heading text-lg font-medium tracking-wider">
-                Current profile
-              </p>
-            </div>
-            {profile ? (
-              <div className="mt-auto border-t">
-                <div className="grid grid-cols-3 divide-x border-b">
-                  {formats.map(({ key, label }) => {
-                    const perf = profile.perfs?.[key];
-                    return (
-                      <div key={key} className="p-4">
-                        <p className="text-xs uppercase tracking-wider text-muted-foreground">
-                          {label}
-                        </p>
-                        <p className="mt-1 font-mono text-xl font-medium">
-                          {perf?.rating ?? "—"}
-                        </p>
-                      </div>
-                    );
-                  })}
-                </div>
-                <div className="flex h-12 items-center justify-between gap-2 px-4 text-sm text-muted-foreground">
-                  <span>
-                    {profile.count?.all?.toLocaleString() ?? "—"} games played
-                  </span>
-                  <span>Updated from Lichess</span>
-                </div>
-              </div>
-            ) : (
-              <div className="flex flex-1 items-center p-4 py-8">
-                <p className="text-sm leading-relaxed text-muted-foreground">
-                  Find my latest games, ratings, and challenges directly on my
-                  public Lichess profile.
-                </p>
-              </div>
+        <div>
+          <h3 className="text-2xl font-semibold tracking-tight">Fancy a game?</h3>
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+            I play chess for fun. Half the game for me is figuring out what my opponent is up to.
+            You’ll find me on Lichess as @ubeyidah.
+          </p>
+          <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
+            <a href="https://lichess.org/@/ubeyidah" className="inline-flex items-center gap-1.5 py-2 text-sm font-medium hover:underline">
+              Challenge me on Lichess <Arrow direction="external" />
+            </a>
+            {ratings.length > 0 && (
+              <details className="group open:basis-full">
+                <Button asChild variant="ghost" size="sm" className="rounded-full text-muted-foreground">
+                  <summary className="list-none [&::-webkit-details-marker]:hidden">
+                    <span className="group-open:hidden">Show ratings</span>
+                    <span className="hidden group-open:inline">Hide ratings</span>
+                  </summary>
+                </Button>
+                <dl className="mt-3 flex gap-8">
+                  {ratings.map(({ label, rating }) => (
+                    <div key={label}>
+                      <dt className="text-xs text-muted-foreground">{label}</dt>
+                      <dd className="mt-1 font-mono text-lg">{rating}</dd>
+                    </div>
+                  ))}
+                </dl>
+                {profile?.count?.all != null && (
+                  <p className="mt-2 text-xs text-muted-foreground">
+                    {profile.count.all.toLocaleString("en-US")} games played on Lichess
+                  </p>
+                )}
+              </details>
             )}
           </div>
         </div>

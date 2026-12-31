@@ -3,15 +3,15 @@ import type { Metadata } from "next";
 export const baseMetadata: Metadata = {
   metadataBase: new URL("https://ubeyidah.tech"),
   title: {
-    default: "Ubeyidah | Self-taught Developer & AI Explorer",
+    default: "Ubeyidah | Software Developer & CS Student",
     template: "%s | Ubeyidah",
   },
   description:
-    "Portfolio of ubeyidah, a self-taught software engineer from Ethiopia building real-world systems across AI, Linux, developer tooling, and modern applications.",
+    "Ubeyidah is a software developer and computer science student in Ethiopia, founder of WaitKit, and builder of Txsure.",
   keywords: [
     "software engineer",
     "self-taught developer",
-    "AI engineer",
+    "computer science student",
     "AI agents",
     "systems programming",
     "Linux",
@@ -20,10 +20,10 @@ export const baseMetadata: Metadata = {
     "open-source",
     "Ethiopia",
   ],
-  authors: [{ name: "Ubeyid Oumer", url: "https://ubeyidah.tech" }],
+  authors: [{ name: "Ubeyidah", url: "https://ubeyidah.tech" }],
   creator: "Ubeyidah",
   publisher: "Ubeyidah",
-  category: "Self-taught Developer",
+  category: "Software Development",
   alternates: {
     canonical: "https://ubeyidah.tech",
   },
@@ -39,9 +39,9 @@ export const baseMetadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Ubeyidah | Software Engineer & AI Explorer",
+    title: "Ubeyidah | Software Developer & CS Student",
     description:
-      "Self-taught software engineer from Ethiopia focused on AI systems, Linux, and real-world software.",
+      "Ubeyidah is a software developer and computer science student in Ethiopia, founder of WaitKit, and builder of Txsure.",
     url: "https://ubeyidah.tech",
     siteName: "Ubeyidah",
     images: [
@@ -49,7 +49,7 @@ export const baseMetadata: Metadata = {
         url: "https://ubeyidah.tech/og.png",
         width: 1200,
         height: 630,
-        alt: "Ubeyidah Oumer – Software Engineer & AI Explorer",
+        alt: "Ubeyidah – Software Developer & CS Student",
       },
     ],
     locale: "en_US",
@@ -57,9 +57,9 @@ export const baseMetadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ubeyidah | Software Engineer & AI Explorer",
+    title: "Ubeyidah | Software Developer & CS Student",
     description:
-      "Building real-world systems across AI, Linux, and developer tooling.",
+      "Ubeyidah is a software developer and computer science student in Ethiopia, founder of WaitKit, and builder of Txsure.",
     images: ["https://ubeyidah.tech/og.png"],
   },
 };
