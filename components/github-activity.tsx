@@ -21,8 +21,8 @@ export default function GithubActivity({
   data: Activity[];
 }) {
   return (
-    <ContributionGraph data={data} labels={{ totalCount: "{{count}} activities" }}>
-      <ContributionGraphCalendar>
+    <ContributionGraph className="w-full" data={data} blockSize={12} blockMargin={5} fontSize={13} labels={{ totalCount: "{{count}} contributions" }}>
+      <ContributionGraphCalendar className="[direction:rtl] [&>svg]:[direction:ltr] [&>svg]:h-auto [&>svg]:w-full [&>svg]:min-w-[580px]">
         {({ activity, dayIndex, weekIndex }) => (
           <ContributionGraphBlock
             activity={activity}
@@ -32,7 +32,7 @@ export default function GithubActivity({
         )}
       </ContributionGraphCalendar>
 
-      <ContributionGraphFooter>
+      <ContributionGraphFooter className="flex-wrap gap-2 text-muted-foreground">
         <ContributionGraphTotalCount />
         <ContributionGraphLegend />
       </ContributionGraphFooter>

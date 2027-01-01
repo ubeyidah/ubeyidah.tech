@@ -19,7 +19,7 @@ export default function CertificateLightbox({
     <Dialog open={open} onOpenChange={(open) => !open && onClose()}>
       <DialogContent
         showCloseButton
-        className="max-w-[95vw] rounded-2xl border-0 bg-transparent p-0 shadow-none ring-0"
+        className="max-w-[95vw] rounded-2xl border-0 bg-transparent p-0 shadow-none ring-0 sm:max-w-[min(90vw,125dvh,1100px)]"
       >
         <DialogTitle className="sr-only">
           THRIVE 2018 Hackathon Certificate
@@ -32,7 +32,8 @@ export default function CertificateLightbox({
           alt="THRIVE 2018 Hackathon Certificate"
           width={1200}
           height={848}
-          className="h-auto max-h-[95vh] w-auto max-w-full rounded-lg shadow-2xl"
+          sizes="(min-width: 1220px) 1100px, 95vw"
+          className="h-auto max-h-[95dvh] w-full rounded-lg object-contain"
           priority
         />
       </DialogContent>

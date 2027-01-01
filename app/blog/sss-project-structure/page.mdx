@@ -4,16 +4,16 @@ import { getBlogPosts } from "@/lib/blog-posts";
 export const canonicalUrl = "https://ubeyidah.tech/blog/sss-project-structure";
 
 export const metadata = {
-	title: "How SSS (Single Source Structure) Ended My Project Organization Nightmare",
+	title: "How I Organize My Projects",
 	description:
-		"A simple file structure change that reduced friction and sped up my workflow.",
+		"How I keep personal projects, client work, and experiments in one workspace.",
 	alternates: {
 		canonical: canonicalUrl,
 	},
 	openGraph: {
-		title: "How SSS (Single Source Structure) Ended My Project Organization Nightmare",
+		title: "How I Organize My Projects",
 		description:
-			"A simple file structure change that reduced friction and sped up my workflow.",
+			"How I keep personal projects, client work, and experiments in one workspace.",
 		url: canonicalUrl,
 		type: "article",
 		images: [
@@ -27,9 +27,9 @@ export const metadata = {
 	},
 	twitter: {
 		card: "summary_large_image",
-		title: "How SSS (Single Source Structure) Ended My Project Organization Nightmare",
+		title: "How I Organize My Projects",
 		description:
-			"A simple file structure change that reduced friction and sped up my workflow.",
+			"How I keep personal projects, client work, and experiments in one workspace.",
 		images: ["https://miro.medium.com/v2/resize:fit:640/format:webp/1*FcysIa0YKrjadv2ID3K2hg.png"],
 	},
 };
@@ -37,7 +37,7 @@ export const metadata = {
 export const post = getBlogPosts().find((item) => item.slug === "sss-project-structure");
 
 <BlogPostLayout
-	title={post?.title ?? "How SSS (Single Source Structure) Ended My Project Organization Nightmare"}
+	title={post?.title ?? "How I Organize My Projects"}
 	excerpt={post?.excerpt}
 	image={post?.image}
 	date={post?.date}

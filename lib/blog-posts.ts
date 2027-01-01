@@ -25,7 +25,7 @@ const estimateReadTime = (content: string) => {
 export type BlogPostWithReadTime = BlogPost & { readTime: string };
 
 export const getBlogPosts = (): BlogPostWithReadTime[] => {
-  return blogPosts.map((post) => {
+  return [...blogPosts].sort((a, b) => b.date.localeCompare(a.date)).map((post) => {
     const filePath = path.join(process.cwd(), "app", "blog", post.slug, "page.mdx");
     let readTime = post.readTime || "";
 

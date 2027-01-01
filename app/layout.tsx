@@ -1,18 +1,15 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, DM_Sans, Instrument_Serif, Source_Serif_4 } from "next/font/google";
+import { Geist_Mono, Geist, Instrument_Serif, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
-import Wrapper from "@/components/ui/wrapper";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import PixelGrid from "@/components/PixelGrid";
 import { ThemeProvider } from "@/components/theme-provider";
 import { baseMetadata } from "@/lib/seo";
 import { PersonSchema } from "@/components/StructuredData";
 import { Analytics } from "@vercel/analytics/next"
 
-const dmSans = DM_Sans({ subsets: ['latin'], variable: '--font-sans' });
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
+const geist = Geist({ subsets: ['latin'], variable: '--font-geist' });
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
@@ -39,9 +36,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={dmSans.variable} suppressHydrationWarning>
+    <html lang="en" className={geist.variable} suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerifItalic.variable} ${sourceSerif.variable} antialiased`}
+        className={`${geistMono.variable} ${instrumentSerifItalic.variable} ${sourceSerif.variable} font-sans antialiased`}
       >
         <a
           href="#main"
@@ -51,7 +48,12 @@ export default function RootLayout({
         </a>
         <PersonSchema />
         <ThemeProvider>
-          <Wrapper>{children}</Wrapper>
+          <PixelGrid />
+          <div className="relative mx-auto max-w-[864px]">
+            <Header />
+            {children}
+            <Footer />
+          </div>
         </ThemeProvider>
         <Analytics />
       </body>

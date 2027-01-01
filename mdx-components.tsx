@@ -26,7 +26,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     ),
     blockquote: (props) => (
       <blockquote
-        className="border-l-2 border-primary/40 pl-4 italic text-muted-foreground my-6"
+        className="rounded-xl bg-muted p-4 italic text-muted-foreground my-6"
         {...props}
       />
     ),
@@ -50,7 +50,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
       const resolvedHeight = Number(height) || 630;
 
       return (
-        <span className="full-bleed block my-8 -mx-4 overflow-hidden border">
+        <span className="block my-8 overflow-hidden rounded-xl">
           <Image
             src={src}
             alt={alt || ""}
@@ -58,7 +58,6 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
             height={resolvedHeight}
             className="w-full h-auto"
           />
-          <span className="block h-8 border-t border-border/60 stripe-bg-12" />
         </span>
       );
     },

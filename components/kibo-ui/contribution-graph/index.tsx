@@ -325,24 +325,34 @@ export const ContributionGraphBlock = ({
     );
   }
 
-  const levelColor = `var(--primary-level${activity.level})`;
-  const fillOpacity = activity.level === 0 ? 0.2 : 1;
+  const levelColor = `var(--contribution-${activity.level})`;
+  const depth = Math.min(blockMargin, blockSize / 3) * (0.25 + 0.75 * activity.level / Math.max(1, maxLevel));
+  const x = (blockSize + blockMargin) * weekIndex;
+  const y = labelHeight + (blockSize + blockMargin) * dayIndex;
 
   return (
-    <rect
-      className={cn("stroke-[1px] stroke-border", className)}
-      data-count={activity.count}
-      data-date={activity.date}
-      data-level={activity.level}
-      height={blockSize}
-      rx={blockRadius}
-      ry={blockRadius}
-      width={blockSize}
-      x={(blockSize + blockMargin) * weekIndex}
-      y={labelHeight + (blockSize + blockMargin) * dayIndex}
-      style={{ fill: levelColor, fillOpacity, strokeOpacity: 0.3 }}
-      {...props}
-    />
+    <g transform={`translate(${x} ${y})`} className="group/day">
+      <title>{`${activity.date} · ${activity.count} ${activity.count === 1 ? "contribution" : "contributions"}`}</title>
+      <rect width={blockSize} height={blockSize} rx={blockRadius}
+        fill={`color-mix(in srgb, ${levelColor} 68%, black)`} />
+      <g transform={`translate(0 ${-depth})`}>
+        <g className="motion-safe:transition-transform motion-safe:duration-150 motion-safe:group-hover/day:translate-y-px">
+          <rect
+            className={className}
+            data-count={activity.count}
+            data-date={activity.date}
+            data-level={activity.level}
+            height={blockSize}
+            rx={blockRadius}
+            width={blockSize}
+            fill={levelColor}
+            {...props}
+          />
+          <path d={`M${blockRadius} .6 H${blockSize - blockRadius}`}
+            stroke="white" strokeOpacity=".22" strokeLinecap="round" pointerEvents="none" />
+        </g>
+      </g>
+    </g>
   );
 };
 
@@ -495,7 +505,7 @@ export const ContributionGraphLegend = ({
               rx={blockRadius}
               ry={blockRadius}
               width={blockSize}
-              style={{ fill: `var(--primary-level${level})`, fillOpacity: level === 0 ? 0.2 : 1, strokeOpacity: 0.3 }}
+              style={{ fill: `var(--contribution-${level})`, strokeOpacity: 0.3 }}
             />
           </svg>
         )
