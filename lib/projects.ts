@@ -1,11 +1,7 @@
 const projectCatalog = [
   {
     slug: "omaclock",
-    summary: "An Omarchy clock that follows your theme and stays behind your windows.",
-    details: [
-      "I wanted to see the time on an empty desktop without keeping a clock window open. OmaClock renders on the bottom Hyprland layer, so my apps always sit above it.",
-      "The widget uses QML and Quickshell to follow the active Omarchy theme. Switching themes changes the clock along with the rest of the desktop.",
-    ],
+    summary: "A clock for your Omarchy wallpaper that follows your theme and lets clicks pass through.",
     title: "OmaClock",
     type: "Desktop",
     featured: true,
@@ -22,11 +18,7 @@ const projectCatalog = [
   },
   {
     slug: "waitkit",
-    summary: "Collect waitlist signups, track referrals, and send launch emails.",
-    details: [
-      "I built WaitKit so developers can add a signup form without setting up a separate backend. A typed JavaScript SDK and a React hook connect the form to a waitlist.",
-      "Once signups come in, the dashboard breaks them down by location, device, and referral source. Teams can use those groups to send targeted launch emails.",
-    ],
+    summary: "Collect signups on your own site, see where people came from and email them when you launch.",
     title: "WaitKit",
     type: "Web",
     featured: true,
@@ -41,10 +33,9 @@ const projectCatalog = [
       { name: "PostgreSQL", url: "https://postgresql.org", iconKey: "PostgreSQL" },
       { name: "Zod", url: "https://zod.dev", iconKey: "Zod" },
       { name: "Resend", url: "https://resend.com", iconKey: "Resend" },
-      { name: "Bun", url: "https://bun.sh", iconKey: "Bun" },
       { name: "Turborepo", url: "https://turbo.build", iconKey: "Turborepo" },
       { name: "Redis", url: "https://redis.io", iconKey: "Redis" },
-      { name: "Vite", url: "https://vite.dev", iconKey: "Vite" },
+      { name: "Next.js", url: "https://nextjs.org", iconKey: "NextJs" },
       { name: "Sentry", url: "https://sentry.io", iconKey: "Sentry" },
     ],
     github: "https://github.com/ubeyidah/waitkit",
@@ -54,11 +45,7 @@ const projectCatalog = [
   },
   {
     slug: "dlog",
-    summary: "Keep a daily journal and spot patterns in your mood.",
-    details: [
-      "I designed DLog around a short daily check-in. Write down a memory, record a mood, and add tags while the details are fresh.",
-      "The journal keeps entries organized by tag. Mood history and summary statistics make it easier to spot recurring patterns across days.",
-    ],
+    summary: "A one-line daily journal for remembering the little things and looking back on your year.",
     title: "DLog",
     type: "Web",
     featured: true,
@@ -106,18 +93,14 @@ const projectCatalog = [
         iconKey: "Bun"
       }
     ],
-    github: "https://github.com/ubeyidah/dlog",
+    github: "",
     githubPrivate: false,
-    live: "https://dlog.live",
+    live: null,
     livePrivate: false
   },
   {
     slug: "clario",
-    summary: "Publish courses, teach online, and track student progress.",
-    details: [
-      "Clario brings course creation and enrollment together. Instructors publish lessons, manage their rosters, and send notifications to students.",
-      "Students work through interactive lessons and see their progress. Instructors can follow activity through course analytics.",
-    ],
+    summary: "A place for instructors to publish courses and students to pick up where they left off.",
     title: "Clario",
     type: "Web",
     featured: true,
@@ -143,11 +126,7 @@ const projectCatalog = [
   },
   {
     slug: "nviron",
-    summary: "Catch missing or invalid environment variables at startup.",
-    details: [
-      "Environment variables arrive as strings, even when an application expects a number or a specific set of values. Nviron uses Zod schemas to describe what each variable should contain.",
-      "The same schema validates the environment and supplies types to the application. This keeps configuration checks in one place.",
-    ],
+    summary: "Validate environment variables at startup and get typed values throughout your app.",
     title: "Nviron",
     type: "Developer Tools",
     featured: true,
@@ -169,11 +148,7 @@ const projectCatalog = [
   },
   {
     slug: "unitwise-ethiopia",
-    summary: "Grade 12 exam practice for Ethiopia",
-    details: [
-      "I built UnitWise Ethiopia for students preparing for their Grade 12 exams. Students can choose a unit, review the lesson, and practice with past exam questions.",
-      "Mock tests bring the units together. Progress tracking helps students decide which topics to revisit next.",
-    ],
+    summary: "A study planner for Ethiopia’s Grade 12 entrance exam, organized around textbook units.",
     title: "UnitWise Ethiopia",
     type: "Web",
     featured: false,
@@ -193,11 +168,7 @@ const projectCatalog = [
   },
   {
     slug: "contactify",
-    summary: "Photo dialing for older adults",
-    details: [
-      "I designed Contactify for older adults who find it easier to recognize a face than read through a list of names. Each contact gets a large photo card.",
-      "A swipe starts a call directly from the card. The mobile app uses React Native and Expo.",
-    ],
+    summary: "A photo-first contact list for older adults who find it easier to recognize a face than read a name.",
     title: "Contactify",
     type: "Mobile",
     featured: false,
@@ -217,11 +188,7 @@ const projectCatalog = [
   },
   {
     slug: "shelfy",
-    summary: "Share files and notes with AI agents from a native Windows shelf.",
-    details: [
-      "Shelfiy keeps a small shelf pinned to the screen so files and context are close at hand during work with an AI agent. Add a file, folder, or note to the shelf, then open it, reveal it in Explorer, or copy it for the next step.",
-      "I built Shelfiy in C# as a native Windows app.",
-    ],
+    summary: "A floating Windows shelf for the files, screenshots and notes you need for one task.",
     title: "Shelfiy",
     type: "Desktop",
     featured: true,

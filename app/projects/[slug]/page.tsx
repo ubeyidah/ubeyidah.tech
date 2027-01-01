@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -27,16 +28,34 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const url = `/projects/${project.slug}`;
   const preview = {
     title: project.title,
-    description: project.details[0],
+    description: project.summary,
     images: [project.image, ...("darkImage" in project ? [project.darkImage] : [])],
   };
   return {
     title: project.title,
-    description: project.details[0],
+    description: project.summary,
     alternates: { canonical: url },
     openGraph: { ...preview, url },
     twitter: { ...preview, card: "summary_large_image" },
   };
+}
+
+function linkProjectMentions(text: string, currentSlug: string): ReactNode {
+  const targets = projects
+    .filter(project => project.slug !== currentSlug)
+    .sort((a, b) => b.title.length - a.title.length);
+  const pattern = new RegExp(`\\b(${targets.map(t => t.title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})\\b`, "g");
+  const slugByTitle = new Map<string, string>(targets.map(t => [t.title, t.slug]));
+  const parts = text.split(pattern);
+
+  return parts.map((part, i) => {
+    const slug = slugByTitle.get(part);
+    return slug ? (
+      <Link key={`${slug}-${i}`} href={`/projects/${slug}`} className="font-medium text-foreground underline underline-offset-4 hover:text-primary">
+        {part}
+      </Link>
+    ) : part;
+  });
 }
 
 export default async function ProjectPage({ params }: Props) {
@@ -74,10 +93,10 @@ export default async function ProjectPage({ params }: Props) {
           {project.title}<span className="text-primary">.</span>
         </h1>
         <p className="mt-3 text-lg tracking-tight text-muted-foreground sm:text-xl">{project.summary}</p>
-        <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm font-medium">
+        <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm font-medium empty:hidden">
           {liveUrl && (
             <Button asChild>
-              <a href={liveUrl}>Visit project <Arrow direction="external" /></a>
+              <a href={liveUrl}>{project.slug === "nviron" ? "Read docs" : project.slug === "omaclock" ? "View plugin" : "Visit project"} <Arrow direction="external" /></a>
             </Button>
           )}
           {project.github ? project.githubPrivate ? (
@@ -105,13 +124,14 @@ export default async function ProjectPage({ params }: Props) {
 
       <div className="my-10 grid gap-10 md:my-14 md:grid-cols-[11rem_minmax(0,1fr)] md:gap-14">
         <aside aria-label="Project details">
-          <dl className="grid grid-cols-2 gap-5 sm:grid-cols-3 md:sticky md:top-10 md:grid-cols-1 md:gap-7">
+          <dl className="grid grid-cols-2 gap-5 sm:grid-cols-4 md:sticky md:top-10 md:grid-cols-1 md:gap-7">
             {[
-              ["Project type", project.type],
+              ["Status", story.status],
+              ...(story.year ? [["Started", story.year]] : []),
               ["My role", story.role],
               ["Built for", story.audience],
             ].map(([label, value]) => (
-              <div key={label} className="last:col-span-full sm:last:col-span-1">
+              <div key={label} className="min-w-0">
                 <dt className="text-xs text-muted-foreground">{label}</dt>
                 <dd className="mt-1 text-sm font-medium">{value}</dd>
               </div>
@@ -120,25 +140,33 @@ export default async function ProjectPage({ params }: Props) {
         </aside>
 
         <article className="min-w-0 space-y-10">
-          <section>
-            <h2 className="text-2xl font-semibold tracking-tight">The story</h2>
-            <p className="mt-4 text-lg leading-8">{story.opening}</p>
-          </section>
-          <section>
-            <h2 className="text-2xl font-semibold tracking-tight">{story.decision}</h2>
-            <div className="mt-4 space-y-4 leading-7 text-muted-foreground">
-              <p>{story.explanation}</p>
-              <p>{project.details[1]}</p>
-            </div>
-          </section>
-          <section className="rounded-xl bg-muted/60 p-6 sm:p-8">
-            <h2 className="text-sm font-medium text-muted-foreground">What I learned</h2>
-            <p className="signature mt-3 text-3xl leading-tight text-balance sm:text-4xl">{story.lesson}</p>
-          </section>
-          <section>
-            <h2 className="text-2xl font-semibold tracking-tight">What’s next</h2>
-            <p className="mt-4 leading-7 text-muted-foreground">{story.nextStep}</p>
-          </section>
+          {story.sections.map(({ heading, paragraphs, steps, code, link }, index) => (
+            <section key={heading}>
+              <h2 className="text-2xl font-semibold tracking-tight">{heading}</h2>
+              <div className="mt-4 space-y-4 leading-7">
+                {paragraphs.map((paragraph, i) => (
+                  <p key={paragraph} className={index === 0 && i === 0 ? "text-lg leading-8" : "text-muted-foreground"}>
+                    {linkProjectMentions(paragraph, project.slug)}
+                  </p>
+                ))}
+                {steps && (
+                  <ol className="list-decimal space-y-3 pl-5 marker:font-medium marker:text-primary">
+                    {steps.map(step => <li key={step} className="pl-2">{step}</li>)}
+                  </ol>
+                )}
+                {code && (
+                  <pre className="overflow-x-auto rounded-xl bg-muted p-4 text-sm leading-6">
+                    <code>{code}</code>
+                  </pre>
+                )}
+                {link && (
+                  <a href={link.href} className="inline-flex items-center gap-2 text-sm font-medium underline underline-offset-4 hover:text-primary">
+                    {link.label} <Arrow direction="external" />
+                  </a>
+                )}
+              </div>
+            </section>
+          ))}
           <section>
             <h2 className="mb-4 text-xl font-semibold tracking-tight">Built with</h2>
             <div className="flex flex-wrap gap-2">

@@ -1,4 +1,5 @@
 import { projects } from "@/lib/projects";
+import { projectStories } from "@/lib/project-stories";
 import Gallery from "./Gallery";
 
 export default function ProjectsSection({
@@ -19,7 +20,11 @@ export default function ProjectsSection({
     darkImage: "darkImage" in project ? project.darkImage : undefined,
     categories: [project.type],
     keywords: [
-      ...project.details,
+      projectStories[project.slug].audience,
+      projectStories[project.slug].status,
+      ...projectStories[project.slug].sections.flatMap(({ heading, paragraphs, steps }) => [
+        heading, ...paragraphs, ...(steps ?? []),
+      ]),
       ...project.technologies.map(tech => tech.name),
       ...(project.github ? [project.githubPrivate ? "Private repository" : "Public repository"] : []),
       ...(project.live && !project.livePrivate ? ["Live demo"] : []),
