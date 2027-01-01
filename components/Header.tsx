@@ -22,7 +22,7 @@ export default function Header() {
             style={{ transform: `translateX(${active * 3}rem)` }} />
         )}
         {siteLinks.map(([href, label], index) => (
-          <Link key={href} href={href} aria-label={label} title={label} aria-current={index === active ? "page" : undefined}
+          <Link key={href} href={href} aria-label={label} aria-current={index === active ? "page" : undefined}
             className={cn(
               "group relative flex h-11 shrink-0 items-center justify-center rounded-full text-sm font-medium focus-visible:outline-2 focus-visible:outline-ring motion-safe:transition-[width,color] motion-safe:duration-400 motion-safe:ease-[cubic-bezier(.22,1,.36,1)]",
               index === active ? "w-28 text-foreground" : "w-12 text-muted-foreground hover:text-foreground"
@@ -33,6 +33,7 @@ export default function Header() {
               "overflow-hidden whitespace-nowrap motion-safe:transition-[max-width,opacity,margin] motion-safe:duration-300 motion-safe:ease-out",
               index === active ? "ml-2 max-w-20 opacity-100" : "ml-0 max-w-0 opacity-0"
             )}>{label}</span>
+            <span aria-hidden="true" className="pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 translate-y-1 rounded-md bg-foreground px-2 py-1 text-xs font-medium whitespace-nowrap text-background opacity-0 shadow-md motion-safe:transition-[opacity,transform] motion-safe:duration-150 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">{label}</span>
           </Link>
         ))}
       </nav>
